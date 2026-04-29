@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farben auswählen</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .box {
+      background: white;
+      max-width: 500px;
+      margin: auto;
+      padding: 20px;
+      border: 2px solid black;
+    }
+
+    #farbblock {
+      width: 120px;
+      height: 70px;
+      background: blue;
+      margin: 0 auto 20px auto;
+      border: 1px solid black;
+    }
+
+    select, button {
+      padding: 10px;
+      margin: 10px 5px;
+      font-size: 16px;
+    }
+
+    #ausgabe {
+      margin-top: 20px;
+      font-size: 32px;
+      font-weight: bold;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 15px;
+    }
+
+    li {
+      margin: 8px 0;
+    }
+
+    h2 {
+      margin-top: 25px;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div id="farbblock"></div>
+
+    <h1>Farbe auswählen</h1>
+
+    <select id="farbe"></select>
+    <button onclick="farbeAnzeigen()">Anzeigen</button>
+
+    <div id="ausgabe">Farbe</div>
+
+    <h2>Vorhandene Farben</h2>
+    <ul id="liste"></ul>
+
+    <h2>Farben zum Wiederhinzufügen</h2>
+    <ul id="geloeschteListe"></ul>
+  </div>
+
+  <script>
+    let farben = ["gelb", "hellblau", "rot", "grün", "pink", "orange"];
+    let geloeschteFarben = [];
+
+    function cssFarbe(name) {
+      if (name === "hellblau") return "lightblue";
+      if (name === "gelb") return "yellow";
+      return name;
+    }
+
+    function farbenLaden() {
+      let select = document.getElementById("farbe");
+      let liste = document.getElementById("liste");
+      let geloeschteListe = document.getElementById("geloeschteListe");
+
+      select.innerHTML = "";
+      liste.innerHTML = "";
+      geloeschteListe.innerHTML = "";
+
+      for (let i = 0; i < farben.length; i++) {
+        let option = document.createElement("option");
+        option.value = farben[i];
+        option.textContent = farben[i];
+        select.appendChild(option);
+
+        let li = document.createElement("li");
+        li.innerHTML = farben[i] + ' <button onclick="farbeLoeschen(' + i + ')">Löschen</button>';
+        liste.appendChild(li);
+      }
+
+      for (let i = 0; i < geloeschteFarben.length; i++) {
+        let li = document.createElement("li");
+        li.innerHTML = geloeschteFarben[i] + ' <button onclick="farbeWiederHinzufuegen(' + i + ')">Wieder hinzufügen</button>';
+        geloeschteListe.appendChild(li);
+      }
+
+      if (farben.length === 0) {
+        let option = document.createElement("option");
+        option.textContent = "Keine Farbe vorhanden";
+        select.appendChild(option);
+      }
+
+      if (geloeschteFarben.length === 0) {
+        geloeschteListe.innerHTML = "<li>Keine gelöschten Farben</li>";
+      }
+    }
+
+    function farbeAnzeigen() {
+      if (farben.length === 0) return;
+
+      let auswahl = document.getElementById("farbe").value;
+      let ausgabe = document.getElementById("ausgabe");
+      let block = document.getElementById("farbblock");
+      let farbe = cssFarbe(auswahl);
+
+      ausgabe.textContent = auswahl;
+      ausgabe.style.color = farbe;
+      block.style.background = farbe;
+    }
+
+    function farbeLoeschen(index) {
+      let entfernteFarbe = farben.splice(index, 1)[0];
+      geloeschteFarben.push(entfernteFarbe);
+      farbenLaden();
+      document.getElementById("ausgabe").textContent = "Farbe";
+      document.getElementById("ausgabe").style.color = "black";
+      document.getElementById("farbblock").style.background = "blue";
+    }
+
+    function farbeWiederHinzufuegen(index) {
+      let farbeZurueck = geloeschteFarben.splice(index, 1)[0];
+      farben.push(farbeZurueck);
+      farbenLaden();
+    }
+
+    farbenLaden();
+  </script>
+</body>
+</html>
