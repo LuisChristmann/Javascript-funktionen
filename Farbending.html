@@ -77,12 +77,20 @@
     </div>
 
     <script>
-        let farben = ["gelb", "hellblau", "rot", "grün", "pink", "orange"];
+        let farben = ["gelb", "hellblau", "rot", "grün", "pink", "orange", "lila", "braun", "grau", "schwarz"];
         let geloeschteFarben = [];
 
         function cssFarbe(name) {
             if (name === "hellblau") return "lightblue";
             if (name === "gelb") return "yellow";
+            if (name === "rot") return "red";
+            if (name === "grün") return "green";
+            if (name === "pink") return "pink";
+            if (name === "orange") return "orange";
+            if (name === "lila") return "purple";
+            if (name === "braun") return "brown";
+            if (name === "grau") return "gray";
+            if (name === "schwarz") return "black";
             return name;
         }
 
