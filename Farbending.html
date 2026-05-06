@@ -77,16 +77,12 @@
     </div>
 
     <script>
-        let farben = ["gelb", "hellblau", "rot", "grün", "pink", "orange", "lila", "braun", "schwarz", "weiß"];
+        let farben = ["gelb", "hellblau", "rot", "grün", "pink", "orange"];
         let geloeschteFarben = [];
 
         function cssFarbe(name) {
             if (name === "hellblau") return "lightblue";
             if (name === "gelb") return "yellow";
-            if (name === "lila") return "purple";
-            if (name === "braun") return "brown";
-            if (name === "schwarz") return "black";
-            if (name === "weiß") return "white";
             return name;
         }
 
@@ -108,6 +104,12 @@
                 let li = document.createElement("li");
                 li.innerHTML = farben[i] + ' <button onclick="farbeLoeschen(' + i + ')">Löschen</button>';
                 liste.appendChild(li);
+            }
+
+            for (let i = 0; i < geloeschteFarben.length; i++) {
+                let li = document.createElement("li");
+                li.innerHTML = geloeschteFarben[i] + ' <button onclick="farbeWiederHinzufuegen(' + i + ')">Wieder hinzufügen</button>';
+                geloeschteListe.appendChild(li);
             }
 
             if (farben.length === 0) {
